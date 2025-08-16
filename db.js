@@ -1,8 +1,9 @@
 // db.js
 const mongoose = require('mongoose');
-
-const mongoURL = 'mongodb+srv://tanishkasoni2504:Tanishka123@cluster1.komwerd.mongodb.net/mydb';
-
+require('dotenv').config();
+//This URL contain info so this will have to do hide 
+//const mongoURL = 'mongodb+srv://tanishkasoni2504:Tanishka123@cluster1.komwerd.mongodb.net/mydb';
+const mongoURL = process.env.DB_URL;
 async function connectDB() {
   try {
     await mongoose.connect(mongoURL, {
